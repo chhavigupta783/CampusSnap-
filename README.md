@@ -3,7 +3,8 @@
 **CampusSnap** is a 100% offline, zero-API browser extension built for students to fill placement, internship, and Google Forms in 1 second (`Alt + F` / `Option + F`).
 
 ## 🚀 1-Click Install (No Manual Setup Required)
-👉 **[https://github.com/chhavigupta783/CampusSnap-/releases/download/v1.0/CampusSnap-v1.zip (Free)](#)** *(Store Link Updating Soon)*
+👉 **[https://github.com/chhavigupta783/CampusSnap-/releases/download/v1.0/CampusSnap-v1.zip] (FREE) **
+     *(Store Link Updating Soon)*
 
 1. Click **"Get"** / **"Add"** on the store page.
 2. Pin the **CampusSnap** icon to your browser toolbar.

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 350px; font-family: 'Segoe UI', sans-serif; padding: 14px; background: #f8fafc; color: #1e293b; margin: 0; }
+    h3 { margin: 0 0 10px; font-size: 16px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: #dcfce7; color: #166534; font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 700; }
+    .tabs { display: flex; gap: 5px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 7px 4px; text-align: center; background: #e2e8f0; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; transition: 0.2s; }
+    .tab.active { background: #2563eb; color: white; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    input, select { width: 100%; padding: 7px; margin-bottom: 7px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 12px; }
+    button { width: 100%; padding: 9px; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; }
+    button:hover { background: #1d4ed8; }
+    .btn-green { background: #059669; margin-top: 6px; }
+    .btn-green:hover { background: #047857; }
+    .btn-red { background: #ef4444; margin-top: 8px; padding: 6px; font-size: 11px; }
+    .status { font-size: 11px; color: #059669; margin-top: 6px; text-align: center; font-weight: 600; }
+    
+    /* Memory Tab Styling */
+    .memory-list { max-height: 240px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; padding: 6px; }
+    .memory-item { display: flex; justify-content: space-between; align-items: center; padding: 6px; border-bottom: 1px solid #f1f5f9; font-size: 11px; }
+    .memory-item:last-child { border-bottom: none; }
+    .mem-key { font-weight: 700; color: #334155; text-transform: capitalize; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mem-val { color: #2563eb; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-weight: bold; width: auto; }
+    .footer-note { font-size: 10px; color: #64748b; text-align: center; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <h3>⚡ CampusSnap <span class="badge">Stage 1 • FREE (Alt+F)</span></h3>
+
+  <div class="tabs">
+    <div class="tab active" data-target="profileSec">1. Profile</div>
+    <div class="tab" data-target="memorySec">2. 🧠 Memory (<span id="memCount">0</span>)</div>
+    <div class="tab" data-target="photoSec">3. KB Photo</div>
+  </div>
+
+  <!-- TAB 1: STUDENT PLACEMENT PROFILE -->
+  <div id="profileSec" class="section active">
+    <input type="text" id="fullName" placeholder="Full Name (e.g. Chhavi Gupta)">
+    <div class="grid-2">
+      <input type="text" id="firstName" placeholder="First Name">
+      <input type="text" id="lastName" placeholder="Last Name">
+    </div>
+    <div class="grid-2">
+      <input type="email" id="email" placeholder="Email ID">
+      <input type="text" id="phone" placeholder="WhatsApp / Mobile">
+    </div>
+    <div class="grid-2">
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+      </select>
+      <input type="text" id="backlogs" placeholder="Active Backlogs (e.g. 0 or No)">
+    </div>
+    <div class="grid-2">
+      <input type="text" id="rollNo" placeholder="College Roll No.">
+      <input type="text" id="branch" placeholder="Branch (e.g. CSE-AI)">
+    </div>
+    <div class="grid-2">
+      <input type="text" id="cgpa" placeholder="Current CGPA (e.g. 8.5)">
+      <input type="text" id="gradYear" placeholder="Passing Year (e.g. 2027)">
+    </div>
+    <div class="grid-2">
+      <input type="text" id="tenthPct" placeholder="10th % (e.g. 92%)">
+      <input type="text" id="twelfthPct" placeholder="12th % (e.g. 89%)">
+    </div>
+    <input type="text" id="college" placeholder="College Name (e.g. AKTU Lucknow)">
+    <input type="text" id="github" placeholder="GitHub Profile URL">
+    <input type="text" id="linkedin" placeholder="LinkedIn Profile URL">
+    <input type="text" id="resumeLink" placeholder="Resume Google Drive Link">
+    
+    <button id="saveBtn">💾 Save Student Profile</button>
+    <button id="fillNowBtn" class="btn-green">⚡ Auto-Fill Current Form (Alt+F)</button>
+    <div id="saveStatus" class="status"></div>
+  </div>
+
+  <!-- TAB 2: SELF-LEARNED MEMORY BANK -->
+  <div id="memorySec" class="section">
+    <p style="font-size:11px; color:#475569; margin:0 0 8px;">
+      Jo bhi nayi field aap form me haath se bharte hain, CampusSnap use yahan auto-save kar leta hai:
+    </p>
+    <div id="memoryList" class="memory-list">
+      <div style="text-align:center; color:#94a3b8; padding:20px; font-size:11px;">Abhi koi nayi field learn nahi hui hai.</div>
+    </div>
+    <button id="clearAllMemBtn" class="btn-red">🗑️ Clear All Learned Memory</button>
+  </div>
+
+  <!-- TAB 3: EXACT KB PHOTO COMPRESSOR -->
+  <div id="photoSec" class="section">
+    <input type="file" id="imgInput" accept="image/*">
+    <select id="presetSelect">
+      <option value="50">Passport Photo (Max 50 KB)</option>
+      <option value="20">Signature (Max 20 KB)</option>
+      <option value="100">ID Card / Marksheet (Max 100 KB)</option>
+    </select>
+    <input type="number" id="targetKB" value="50" placeholder="Custom Max KB">
+    <button id="compressBtn">🗜️ Compress & Download JPG</button>
+    <div id="compressStatus" class="status"></div>
+  </div>
+
+  
+  <div class="footer-note">100% Offline & Private • Built for Students</div>
+    <div class="footer-note">
+    Crafted with ⚡ by <a href="https://www.linkedin.com/in/chhavi-gupta-30b579383/" target="_blank" style="color:#2563eb; text-decoration:none; font-weight:700;">Chhavi Gupta</a> (CSE-AI) • 
+    <a href="https://www.linkedin.com/in/chhavi-gupta-30b579383/" target="_blank" style="color:#475569; text-decoration:underline;">Feedback</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

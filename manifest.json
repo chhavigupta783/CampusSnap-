@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "CampusSnap - Internship & Google Form Auto-Filler",
+  "version": "1.0.0",
+  "author": "Chhavi Gupta (CSE-AI) - Lucknow",
+  "description": "Fill Google Forms & Internship applications in 1 second (Alt+F) with Self-Learning Memory & KB Photo Resizer.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}

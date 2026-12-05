@@ -279,7 +279,7 @@ function showToast(msg) {
 
 // Alt + F Shortcut
 document.addEventListener('keydown', (e) => {
-  if (e.altKey && e.key.toLowerCase() === 'f') {
+  if (e.altKey && (e.code === 'KeyF' || e.key.toLowerCase() === 'f' || e.key === 'ƒ')) {
     e.preventDefault();
     executeAutoFill();
   }

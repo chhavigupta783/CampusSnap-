@@ -7,7 +7,7 @@
 ## 🚀 How to Download & Install (Takes 30 Seconds)
 
 ### Step 1: Download & Extract
-👉 **[https://github.com/chhavigupta783/CampusSnap-/releases/download/v1.0/CampusSnap-v1.zip] (FREE) **
+👉 **[https://github.com/chhavigupta783/CampusSnap-/releases/download/v1.0/CampusSnap-v1.0.zip] (FREE) **
 "store link come soon"
 
 * Click the link above to download **`CampusSnap-v1.zip`**.
